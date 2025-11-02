@@ -1,3 +1,1 @@
-Old Repo -> https://github.com/AmmeryYappery/RoPro-TradeValues-Doohickey
-
-This is my first JS project (Not my first coding project). Probably could be improved with something like JQuery and just better knowledge of JS. (I don't use JS idk lol)
+Project for adding values to trades like how RoPro does it. But it's free. Expect bugs and messy code because I'm not that experienced with JS.
