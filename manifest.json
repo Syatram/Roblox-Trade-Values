@@ -11,10 +11,12 @@
     ],
     "content_scripts": [{
         "matches": ["https://www.roblox.com/*"],
-        "js": ["JS/script.js"],
-        "css": ["CSS/styles.css"]
+        "js": ["JS/script.js", "JS/Libraries/jQuery.js", "JS/helper.js"],
+        "css": ["CSS/styles.css"],
+        "run_at": "document_end"
     }],
     "background": {
+        "scripts": ["JS/Libraries/jQuery.js", "JS/helper.js"],
         "service_worker": "JS/service.js"
     },
     "web_accessible_resources": [{

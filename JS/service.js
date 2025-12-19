@@ -1,17 +1,26 @@
+const ITEM_DETAILS_URL = "https://api.rolimons.com/items/v2/itemdetails"
+
+async function sendItemData(port, message) {
+    // Item data has already been recieved
+    if(message != "Recieved") {
+        port.postMessage("");
+    }
+    
+    // Item data has not been recieved
+    try {
+        const response = await fetch(ITEM_DETAILS_URL);
+        assert(response.ok, "Couldn't fetch item data.")
+
+        const result = await response.json();
+        port.postMessage(result);
+    } catch(error) {
+        console.log(error);
+    }
+}
+
 chrome.runtime.onConnect.addListener((port) => {
     port.onMessage.addListener((message) => {
-        if(message == "Recieved") {
-            try {
-                fetch('https://api.rolimons.com/items/v2/itemdetails').then(r => r.json()).then(result => {
-                    port.postMessage(result);
-                });
-                
-            } catch(error) {
-                console.log(error);
-            }
-        } else {
-            port.postMessage('Pong');
-        }
+        sendItemData(port, message);
     });
 });
 
