@@ -1,14 +1,17 @@
-const ITEM_DETAILS_URL = "https://api.rolimons.com/items/v2/itemdetails"
-
+/**
+ * Gets the item detils for all items
+ * @param {runtime.Port} port // port to send from
+ * @param {String} message // recieved message 
+ */
 async function sendItemData(port, message) {
     // Item data has already been recieved
-    if(message != "Recieved") {
-        port.postMessage("");
+    if(message != RequestTypes.ITEMS) {
+        port.postMessage();
     }
     
     // Item data has not been recieved
     try {
-        const response = await fetch(ITEM_DETAILS_URL);
+        const response = await fetch(SiteURLS.ITEM_DETAILS);
         assert(response.ok, "Couldn't fetch item data.")
 
         const result = await response.json();
@@ -18,9 +21,24 @@ async function sendItemData(port, message) {
     }
 }
 
+/**
+ * Find the type of request asked for and respond back with that information
+ * @param {runtime.Port} port // port to send from
+ * @param {String} message // recieved message 
+ */
+function findRequest(port, message) {
+    switch(message) {
+        case RequestTypes.ITEMS:
+            sendItemData(port, message);
+        default:
+            // Keep the service worker alive
+            port.postMessage("");
+    }
+}
+
 chrome.runtime.onConnect.addListener((port) => {
     port.onMessage.addListener((message) => {
-        sendItemData(port, message);
+        findRequest(port, message);
     });
 });
 
