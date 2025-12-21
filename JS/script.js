@@ -5,30 +5,6 @@ function createIcon(icontype) {
     return span
 }
 
-function areSameLists(items, newItems) {
-    for(let i = 0; i < items.length; i++) {
-        if(items[i].isSameNode(newItems[i])) {
-            return false;
-        }
-    }
-
-    return items.length == newItems.length;
-}
-
-function addCommasToNumber(num) {
-    let strNum = num.toString();
-
-    if(strNum.length > 3) {
-        for(let i = strNum.length-3; i >= 1; i -= 3) {
-            strNum = strNum.substring(0, i) + ',' + strNum.substring(i);
-        }
-    }
-
-    return strNum;
-}
-
-function isTrue(num) { return num == 1; } // FOr checking if the num is -1 or 1.
-
 var itemsData;
 var timestamp;
 

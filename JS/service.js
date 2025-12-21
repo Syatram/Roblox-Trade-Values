@@ -32,7 +32,7 @@ function findRequest(port, message) {
             sendItemData(port, message);
         default:
             // Keep the service worker alive
-            port.postMessage("");
+            port.postMessage();
     }
 }
 

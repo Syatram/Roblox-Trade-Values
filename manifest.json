@@ -11,7 +11,7 @@
     ],
     "content_scripts": [{
         "matches": ["https://www.roblox.com/*"],
-        "js": ["JS/script.js", "JS/Libraries/jQuery.js", "JS/helper.js", "JS/enums.js"],
+        "js": ["JS/script.js", "JS/Libraries/jQuery.js", "JS/helper.js", "JS/enums.js", "JS/ItemDetails.js"],
         "css": ["CSS/styles.css"],
         "run_at": "document_end"
     }],

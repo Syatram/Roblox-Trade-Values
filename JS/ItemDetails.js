@@ -24,7 +24,7 @@ class ItemDetails {
     /**
      * Get the ItemDetails singleton
      * 
-     * @param {runtime.Port} port 
+     * @param {runtime.Port} port
      * @returns 
      */
      static async getInstance(port) {
